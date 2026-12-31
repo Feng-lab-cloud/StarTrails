@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" fill="none">
+  <defs>
+    <linearGradient id="rim" x1="22" y1="236" x2="421" y2="95" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5165bf" stop-opacity="0"/>
+      <stop offset=".47" stop-color="#7a9afa" stop-opacity=".42"/>
+      <stop offset=".72" stop-color="#d6efff"/>
+      <stop offset="1" stop-color="#bd98ee" stop-opacity=".31"/>
+    </linearGradient>
+    <radialGradient id="air" cx="0" cy="0" r="1" gradientTransform="translate(341 408) scale(394 316)" gradientUnits="userSpaceOnUse">
+      <stop offset=".4" stop-color="#070e20" stop-opacity="0"/>
+      <stop offset=".84" stop-color="#0a132a" stop-opacity=".82"/>
+      <stop offset=".94" stop-color="#22355f" stop-opacity=".62"/>
+      <stop offset=".98" stop-color="#526dcc" stop-opacity=".37"/>
+      <stop offset="1" stop-color="#9bc9ff" stop-opacity=".6"/>
+    </radialGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#eff8ff"/>
+      <stop offset=".08" stop-color="#afdeff" stop-opacity=".84"/>
+      <stop offset=".31" stop-color="#779fff" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#6676f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ray">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="#c2eaff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame"><path d="M0 0h420v240H0z"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <ellipse cx="277" cy="96" rx="158" ry="68" fill="url(#aura)" opacity=".55" transform="rotate(-8 277 96)"/>
+    <ellipse cx="341" cy="408" rx="394" ry="316" fill="url(#air)" stroke="url(#rim)" stroke-width="1.2"/>
+    <ellipse cx="341" cy="408" rx="409" ry="328" stroke="url(#rim)" stroke-width=".6" opacity=".37"/>
+    <ellipse cx="341" cy="408" rx="415" ry="333" stroke="url(#rim)" stroke-width="1.5" stroke-dasharray=".6 5" opacity=".42"/>
+    <path d="M30 244C196 220 365 118 457 13M119 241C264 185 387 68 432 -5" stroke="url(#rim)" stroke-width=".7" opacity=".55"/>
+    <g transform="translate(278 96) rotate(-7)">
+      <ellipse rx="82" ry="21" fill="url(#aura)"/>
+      <ellipse rx="70" ry="1.2" fill="url(#ray)"/>
+      <ellipse rx="1.1" ry="15" fill="url(#ray)"/>
+      <circle r="2.6" fill="white"/>
+    </g>
+    <g fill="#daecff">
+      <circle cx="167" cy="70" r="1.1"/><circle cx="255" cy="42" r=".7"/>
+      <circle cx="387" cy="153" r="1"/><circle cx="370" cy="47" r=".8"/>
+      <circle cx="193" cy="111" r=".8"/><circle cx="385" cy="82" r="1.6"/>
+      <circle cx="342" cy="65" r="1.15"/><circle cx="320" cy="186" r=".8"/>
+      <circle cx="121" cy="124" r=".7"/><circle cx="217" cy="30" r=".7"/>
+      <path d="M227 56q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5"/>
+    </g>
+  </g>
+</svg>

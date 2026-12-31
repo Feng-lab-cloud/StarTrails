@@ -1,0 +1,30 @@
+# 本机运行数据、账号、密钥与用户资料：绝不进入版本库
+/data/
+.env
+.env.*
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Python 与测试缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 前端依赖与可重新生成的构建产物
+/frontend/node_modules/
+/frontend/dist/
+
+# 协作运行态、验收截图与临时输出
+/.agent-teams/
+/qa/results*/
+/qa/probe-*/
+/qa/*.log
+/qa/__pycache__/
+
+# 不属于星轨应用的桌面文件
+/明信片-全部正面-去AI水印.pdf

@@ -1,0 +1,402 @@
+/* 星轨任务卡。磨砂表面、反光边缘和时间标记共用状态色。 */
+.console .task-box {
+  --task-accent: #a3ccff;
+  --task-tint: #678fda;
+  --task-edge: color-mix(in srgb, var(--task-accent) 40%, transparent);
+  --task-depth: 0 6px 14px -7px #01040ca8, inset 0 1px #e9f3ff08, inset 0 -1px #03081b55;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #b2c9f314;
+  border-radius: 11px;
+  background:
+    var(--mat-grain),
+    radial-gradient(ellipse 50% 190% at 0 0, color-mix(in srgb, var(--task-tint) 26%, transparent), transparent 84%),
+    radial-gradient(ellipse 42% 148% at 97% -25%, color-mix(in srgb, var(--task-tint) 17%, transparent), transparent 87%),
+    linear-gradient(120deg, #17233a, #10192b 53%, #0d1425);
+  box-shadow: var(--task-depth);
+  color: #cdd4de;
+  text-align: left;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.console .task-box > * { position: relative; z-index: 1; }
+.console .task-box:is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--task-accent) 24%, transparent);
+  box-shadow: var(--task-depth), 0 8px 21px -12px #01030bc9, inset 0 0 28px #99bcff09;
+}
+/* 用一条随角度变化的细边模拟反光，暗面保留原底色。 */
+.console .task-box::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(125deg, var(--task-edge), #c3dbff0c 27%, transparent 58%, #bfceff26 100%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.console .task-box .tl-title { flex: 1; min-width: 0; font-weight: inherit; }
+.console .task-box .tl-title a { color: inherit; }
+.console .task-box .tl-title a:hover { color: #e0e4ea; }
+
+.console .task-done { --task-accent: #8bd9ca; --task-tint: #318984; }
+.console .task-missed { --task-accent: #e8acc1; --task-tint: #b65b89; }
+.console .task-cancelled { --task-accent: #acb5ca; --task-tint: #50566c; }
+.console .task-box.task-cancelled .task-title { color: #a5afc2; text-decoration: line-through; }
+
+.console .task-glyph {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 14px;
+  height: 18px;
+  color: var(--task-accent);
+  opacity: .94;
+  filter: drop-shadow(0 0 4px var(--task-edge));
+  transition: opacity .18s ease;
+}
+.task-glyph svg { display: block; width: 100%; height: auto; }
+.task-box:hover .task-glyph { opacity: 1; }
+.console .task-heading { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.console .task-box .task-title {
+  min-width: 0;
+  color: #e7eefb;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.58;
+  letter-spacing: .012em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color .18s ease;
+}
+.console .task-box .task-title:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.console .task-title:focus-visible,
+.console .task-tool:focus-visible,
+.console .task-detail:focus-visible,
+.console .task-ref:focus-visible,
+.console .task-people a:focus-visible,
+.console .focus-grade:focus-visible,
+.console .focus-people a:focus-visible,
+.console .focus-cta:focus-visible,
+.console .focus-more:focus-visible {
+  outline: 2px solid rgba(174, 200, 230, .75);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* 状态是一枚微小的有色铅字与圆点，不再套一圈发光胶囊。 */
+.console .task-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 0 1px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: color-mix(in srgb, var(--task-accent) 84%, #e3e6eb);
+  font-size: 10.3px;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.task-state::before { content: ''; width: 3px; height: 3px; flex: none; border-radius: 50%; background: var(--task-accent); box-shadow: none; opacity: .86; }
+.task-done .task-state::before { content: '✓'; width: auto; height: auto; border-radius: 0; background: none; font: 500 10px/1.3 "Segoe UI", sans-serif; opacity: .9; }
+.task-cancelled .task-state::before { background: transparent; border: 1px solid currentColor; }
+.task-cancelled .task-state::before { content: ''; width: 4px; height: 4px; }
+
+.console .task-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 10px; min-width: 0; margin-top: 3px; color: #95a8c4; font-size: 11.5px; line-height: 1.68; letter-spacing: .012em; }
+.console .task-facts b { color: #a5b3c8; font-weight: 500; font-variant-numeric: tabular-nums; }
+.console .task-facts--stream { margin-top: 2px; gap: 3px 8px; }
+.console .task-facts--stream > .task-facts { display: contents; }
+.console .task-actual { color: #89b7bb; }
+.console .task-actual b { color: #a9cccf; }
+.console .task-when { color: color-mix(in srgb, var(--task-accent) 60%, #b6c1d1); font: 500 10.7px/1.7 ui-monospace, "Cascadia Mono", Consolas, monospace; font-variant-numeric: tabular-nums; letter-spacing: .005em; }
+.console .task-tags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.task-tags, .task-tag, .task-people, .focus-people, .focus-people > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.console .task-tag { position: relative; padding-inline-start: 8px; color: #a5b5d1; font-size: 11px; line-height: 1.68; }
+.task-tag::before { content: ''; position: absolute; inset: calc(.84em - 1.5px) auto auto 0; width: 3px; height: 3px; border-radius: 50%; background: #79aee9; opacity: .66; }
+.task-fact-label { margin-right: 4px; color: #94a8c6; }
+.task-people { display: inline-flex; align-items: center; flex-wrap: wrap; color: #6883ad; font-size: 10.8px; }
+.task-people a { color: #9fbbdb; text-decoration: none; transition: color .16s ease; }
+.task-people a:hover { color: #dce6f1; text-decoration: underline; text-underline-offset: 3px; }
+.task-people-sep { color: #5675a4; }
+
+.console .task-ref { display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; overflow: hidden; color: #8b9fbc; font-size: 10.8px; font-weight: 400; line-height: 1.68; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; transition: color .16s ease; }
+.task-ref:hover, .console .task-detail:hover { color: #dce6f1; text-decoration: none; }
+.task-ref-kind { flex: none; padding: 0 4px 0 0; border-radius: 0; background: transparent; color: #6896cb; font-size: 10px; line-height: 1.6; letter-spacing: .07em; }
+.task-ref-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.console .task-facts > .task-ref { flex: 0 1 auto; }
+
+.console .task-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #a5b5ce;
+  font: 500 11px/1.45 "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .17s ease, border-color .17s ease, color .17s ease;
+}
+.console .task-tool:hover { border-color: rgba(206, 219, 235, .09); background: rgba(243, 245, 247, .055); color: #dce1e7; }
+.console .task-tool.task-tool--primary {
+  padding: 4px 12px;
+  border-color: #a8cfff38;
+  background: linear-gradient(170deg, #93bcff2c, #5482cb15);
+  color: #cfe4ff;
+  font-weight: 500;
+  box-shadow: inset 0 1px #f0f8ff14, 0 2px 5px #05091654;
+}
+.console .task-tool.task-tool--primary:hover { border-color: rgba(170, 197, 229, .48); background: rgba(122, 168, 220, .135); color: #e3ebf4; box-shadow: inset 0 1px rgba(243, 244, 246, .065); }
+.console .task-tool.task-tool--danger { color: #c38898; }
+.console .task-tool.task-tool--danger:hover { border-color: rgba(211, 139, 158, .16); background: rgba(181, 81, 108, .085); color: #dfaab8; }
+
+/* 今日：紧凑的流式任务行。 */
+.console .task-list { display: flex; flex-direction: column; gap: 9px; }
+.console .dashboard .task-box--stream { display: grid; grid-template-columns: 66px minmax(0, 1fr) auto; align-items: center; gap: 0 16px; margin: 0; padding: 12px 14px; }
+.console .dashboard .task-box--stream:not(:has(.task-tail)) .task-core { grid-column: 2 / -1; }
+.console .task-clock {
+  --clock-gap: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 47px; margin: -3px 0 -3px -4px; padding-right: var(--clock-gap); border-radius: 9px; isolation: isolate;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.task-clock::before {
+  content: ''; position: absolute; inset: 0 var(--clock-gap) 0 0; z-index: -1; border-radius: inherit;
+  background: linear-gradient(152deg, color-mix(in srgb, var(--task-accent) 10%, transparent), transparent 72%), #060f205e;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--task-accent) 22%, transparent), inset 0 2px 5px #02091c80, 0 1px #d6e6ff14;
+}
+.task-clock::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 1px; background: linear-gradient(transparent, var(--task-edge), transparent); }
+.task-clock-start { color: color-mix(in srgb, var(--task-accent) 76%, white); font: 600 14px/1.4 'Segoe UI', sans-serif; letter-spacing: .02em; }
+.task-clock-end { color: #94a7c4; font: 400 11px/1.5 'Segoe UI', sans-serif; }
+.task-box--stream .task-core { min-width: 0; }
+.console .task-box--stream .task-glyph { position: absolute; left: -16px; top: 50%; transform: translate(-54%, -50%); }
+.console .task-tail { display: flex; align-items: center; }
+.console .task-tail .task-tool.task-tool--primary { min-height: 28px; padding: 4px 12px; font-size: 11px; }
+
+/* 日历卡片的操作区比信息区稍暗。 */
+.day-task-list { display: flex; flex-direction: column; gap: 10px; }
+.console .task-box--day { --inset: 15px; padding: 14px var(--inset) 0; border-radius: 12px; }
+.console .task-box:is(.task-box--stream,.task-box--day)::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 auto;
+  width: min(54%, 270px);
+  pointer-events: none;
+  opacity: .62;
+  background:
+    url('./assets/star-traces.svg') right 32px top / 78% auto no-repeat,
+    linear-gradient(#12193380, #0d1425eb),
+    url('./assets/night.webp') 76% 42% / cover no-repeat;
+  mask-image: linear-gradient(108deg, transparent 7%, #0006 47%, #000 92%);
+  mix-blend-mode: screen;
+}
+.console .task-box--stream:nth-child(even)::before { transform: scaleY(-1); }
+.console .task-box.task-box--day::before { background-position: right 58px top, center, 70% 52%; }
+.console .task-box--day .task-heading { align-items: baseline; gap: 9px; }
+.console .task-box--day .task-heading .task-glyph { align-self: flex-start; }
+.console .task-box--day .task-glyph { margin-top: 2px; }
+.console .task-box--day .task-state {
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--task-tint) 22%, transparent), #0c162bcc), #0a1427;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--task-accent) 24%, transparent), inset 0 1px #ebf7ff12, 0 1px 4px #01061540;
+  font-size: 11px;
+}
+.console .task-box--day .task-facts { margin-top: 7px; gap: 4px 10px; font-size: 11.5px; }
+.console .task-box--day .task-tag, .console .task-box--day .task-people, .console .task-box--day .task-ref { font-size: 11px; }
+.console .task-note { margin-top: 8px; padding-left: 9px; border-left: 1px solid var(--task-edge); color: #a4b5cf; font-size: 11.5px; line-height: 1.72; white-space: pre-wrap; overflow-wrap: anywhere; }
+.console .task-foot {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 8px;
+  margin: 12px calc(-1 * var(--inset)) 0;
+  padding: 8px var(--inset);
+  border-top: 1px solid #c1d7ff12;
+  background: linear-gradient(100deg, #070c1b40, #03071252);
+}
+.console .task-refs { display: flex; flex: 1 1 100px; flex-wrap: wrap; align-items: center; gap: 3px 11px; min-width: 0; }
+.console .task-detail { display: inline-flex; align-items: center; gap: 4px; flex: none; color: #87acd7; font-size: 10.8px; font-weight: 500; line-height: 1.65; letter-spacing: .02em; text-decoration: none; white-space: nowrap; transition: color .16s ease; }
+.task-detail > span { font-size: 10px; opacity: .68; }
+.console .task-tools { display: flex; max-width: 100%; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 2px; }
+.console .task-box--day .task-tool.task-tool--primary { padding-inline: 9px; }
+
+/* 今日焦点。右侧弧光在正文之前淡出，窄卡片单独裁切。 */
+.console .task-box.task-box--focus {
+  --task-depth: inset 0 1px #e3edff12, inset 0 -1px #819aff0d, 0 18px 38px -20px #010412f0, 0 4px 10px #01061947;
+  padding: 19px 22px 20px;
+  border-color: #adcbff2b;
+  border-radius: 16px;
+  background:
+    var(--mat-grain),
+    radial-gradient(ellipse 64% 130% at 105% 10%, #7162b150, transparent 73%),
+    radial-gradient(ellipse 75% 160% at -12% -40%, #668cc451, transparent 82%),
+    linear-gradient(118deg, #17263e, #10192d 55%, #171933);
+}
+.console .task-box--focus::after {
+  background: linear-gradient(133deg, #c9e3ff91, #aecbfe22 19%, transparent 43%, #adaaff29 78%, #baaaff65);
+}
+.console .task-box.task-box--focus::before {
+  content: '';
+  display: block;
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 auto;
+  width: min(60%, 455px);
+  height: auto;
+  pointer-events: none;
+  animation: none;
+  filter: none;
+  opacity: .9;
+  background:
+    url('./assets/task-horizon.svg') right center / 100% auto no-repeat,
+    linear-gradient(#12173696, #0e172eeb),
+    url('./assets/night.webp') 80% center / auto 100% no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #0003 25%, black 61%);
+  transition: opacity .25s ease;
+}
+.console .task-box--focus:is(:hover, :focus-within)::before { opacity: 1; }
+.console .task-box--focus:is(:hover, :focus-within) { border-color: #adcbff52; }
+
+.console .focus-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.console .focus-kicker { display: inline-flex; align-items: center; gap: 7px; margin: 0; color: #c2d9f8; font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: .11em; }
+.focus-kicker-icon { display: grid; place-items: center; color: #7ca7d9; filter: none; }
+.focus-kicker-icon .mark { width: 16px; height: 16px; }
+.console .focus-badge { display: inline-flex; align-items: center; gap: 6px; flex: none; color: #c0c9ee; font-size: 11px; font-weight: 500; line-height: 1.65; letter-spacing: .12em; white-space: nowrap; text-shadow: 0 1px 3px #030d25; }
+.focus-badge svg { color: #d5ddff; filter: drop-shadow(0 0 4px #939aff); }
+.console .focus-body { display: grid; grid-template-columns: 97px minmax(0, 1fr); align-items: center; gap: 18px; }
+.console .focus-time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 87px;
+  padding: 9px 6px;
+  border: 1px solid #9fc5ff38;
+  border-radius: 12px;
+  background: linear-gradient(150deg, #90bbfa26, #90bbfa05 48%, #839eff12), #080f21a6;
+  box-shadow: inset 0 1px 1px #091026b5, inset 0 0 12px #030a193b, 0 1px #d3e9ff14;
+}
+.focus-date { color: #a8bfdf; font-size: 11px; line-height: 1.55; letter-spacing: .035em; white-space: nowrap; }
+.console .focus-time strong { color: #ecf5ff; font: 400 26px/1.38 Georgia, "Times New Roman", serif; letter-spacing: .025em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.focus-end { color: #9fbbdc; font: 400 11px/1.45 'Segoe UI', sans-serif; letter-spacing: .05em; }
+.focus-copy { min-width: 0; }
+.console .focus-title { color: #f1f5ff; font-size: 22px; font-weight: 550; line-height: 1.43; letter-spacing: .012em; overflow-wrap: anywhere; text-wrap: pretty; text-shadow: 0 1px 4px #03081e85; }
+.console .focus-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 5px; color: #9fb2d1; font-size: 12px; line-height: 1.68; }
+.console .focus-facts b { color: #b2becf; font-weight: 500; font-variant-numeric: tabular-nums; }
+.console .focus-facts .task-tag { font-size: 12px; color: #aec2df; }
+.focus-people { display: inline-flex; align-items: center; flex-wrap: wrap; color: #738cb2; }
+.focus-people a { color: #a5c0de; text-decoration: none; transition: color .16s ease; }
+.focus-people a:hover { color: #dce6f2; text-decoration: underline; text-underline-offset: 3px; }
+.console .focus-grade { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; margin-top: 8px; padding: 3px 8px; border: 1px solid #bad5ff20; border-radius: 6px; background: #060e2038; color: #a6b7ce; font-size: 11px; line-height: 1.6; text-decoration: none; transition: background-color .18s ease, border-color .18s ease; }
+.focus-grade-kind { flex: none; color: #9ab8df; font-size: 10.5px; letter-spacing: .065em; }
+.focus-grade-name { min-width: 0; overflow: hidden; color: #a9b6ca; text-overflow: ellipsis; white-space: nowrap; }
+.focus-grade b { flex: none; color: #97c4c8; font-weight: 500; font-variant-numeric: tabular-nums; }
+.focus-grade-arrow { flex: none; color: #487ebc; font-size: 10.5px; transition: transform .18s ease, color .18s ease; }
+.focus-grade:hover { border-color: rgba(168, 196, 228, .21); background: rgba(246, 247, 249, .045); text-decoration: none; }
+.focus-grade:hover .focus-grade-arrow { color: #a1bfe1; transform: translate(1px, -1px); }
+.console .focus-note { margin-top: 9px; padding-left: 10px; border-left: 1px solid rgba(140, 178, 221, .28); color: #7c92b5; font-size: 11.5px; line-height: 1.72; white-space: pre-wrap; overflow-wrap: anywhere; }
+.console .focus-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 9px; margin-top: 18px; }
+.console .focus-cta.btn { padding: 9px 16px; border-radius: 8px; font-size: 12.5px; font-weight: 600; text-decoration: none; background: linear-gradient(165deg, #e1edfc, #afc8ec); box-shadow: inset 0 1px #fff9, inset 0 -1px #284b8b36, 0 3px 8px #01081a69; }
+.console .focus-cta.btn:hover { filter: none; }
+.console .focus-more.btn { padding: 8px 10px; border-color: transparent; background: transparent; color: #90a2be; font-size: 12px; box-shadow: none; }
+.console .focus-more.btn:hover { border-color: transparent; background: rgba(243, 245, 247, .05); color: #dde6f1; box-shadow: none; }
+.console .focus-offer p { margin-bottom: 11px; color: #8ea1bd; font-size: 13px; line-height: 1.85; }
+.console .focus-offer p b { color: #a6cdd1; font-weight: 500; }
+.console .focus-offer.begin { margin: 0; }
+
+/* 逾期：用低饱和的星云玫瑰区分，仍是一张安静的玻璃笺。 */
+.console .overdue-card { border-color: rgba(206, 137, 156, .17); background-color: #0c131f; background-image: var(--mat-grain), radial-gradient(ellipse at 100% 0%, rgba(178, 86, 111, .055), transparent 60%), linear-gradient(145deg, rgba(13, 21, 34, .955), rgba(9, 16, 25, .955)); background-size: 160px 160px, auto, auto; }
+.overdue-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.console .task-box--overdue { display: flex; align-items: center; gap: 7px; width: 100%; padding: 6px 9px 6px 10px; border-radius: 6px; cursor: pointer; font: inherit; transition: border-color .18s ease, background-color .18s ease; }
+.console .task-box--overdue:hover { transform: none; border-color: rgba(213, 147, 165, .30); box-shadow: 0 8px 20px -18px rgba(0, 0, 0, .8), inset 0 1px rgba(240, 242, 244, .045); }
+.task-box--overdue .task-glyph { width: 13px; height: 15px; }
+.overdue-title { min-width: 0; overflow: hidden; color: #b8c3d2; font-size: 12px; font-weight: 500; line-height: 1.6; text-overflow: ellipsis; white-space: nowrap; }
+.overdue-date { flex: none; margin-left: auto; color: #c9a6bf; font: 11px/1.5 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; }
+.overdue-arrow { flex: none; color: #729ccc; font-size: 12px; line-height: 1; transition: color .18s ease, transform .18s ease; }
+.task-box--overdue:hover .overdue-arrow { color: #abc5e2; transform: translateX(2px); }
+
+/* 日历右栏：略宽一些给任务喘息，整列高度跟着月历走。 */
+.console .calendar-layout { grid-template-columns: minmax(0, 1.36fr) minmax(340px, 1fr); align-items: stretch; gap: 15px; }
+.console .calendar-layout > .month-card { padding: 18px 18px 16px; }
+.console .calendar-layout .day-panel { height: 100%; max-height: 560px; overflow-y: auto; padding: 17px 17px 15px; scrollbar-width: thin; scrollbar-color: rgba(117, 162, 214, .28) transparent; }
+.console .calendar-layout .day-panel::-webkit-scrollbar { width: 5px; }
+.console .calendar-layout .day-panel::-webkit-scrollbar-thumb { border-radius: 4px; background: rgba(117, 162, 214, .26); }
+.console .calendar-layout .day-panel > .card-head { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(204, 218, 235, .075); }
+
+.console .dashboard > .stack:first-child { container-type: inline-size; }
+@container (min-width: 520px) {
+  .console .focus-body, .console .focus-offer { padding-right: 26%; }
+  .console .task-box--focus:has(.focus-offer)::before { background-position: right top -8px, center, 80% center; }
+}
+@container (max-width: 519px) {
+  .console .task-box.task-box--focus::before {
+    width: 78%;
+    background-position: right -38px bottom -38px, center, 80% center;
+    mask-image: linear-gradient(135deg, transparent 42%, #0003 67%, black 90%);
+  }
+}
+@media (max-width: 900px) {
+  .console .calendar-layout { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .console .calendar-layout .day-panel { max-height: none; overflow: visible; }
+}
+@media (max-width: 720px) {
+  .console .dashboard .card.task-panel { padding: 14px 12px 12px; }
+  .console .task-list { gap: 7px; }
+  .console .dashboard .task-box--stream { grid-template-columns: 55px minmax(0, 1fr) auto; gap: 0 9px; padding: 9px 9px 9px 10px; }
+  .console .task-box--stream .task-glyph { left: -9px; width: 12px; height: 12px; }
+  .console .task-clock { --clock-gap: 8px; min-height: 43px; border-radius: 7px; }
+  .console .task-clock-start { font-size: 13px; }
+  .console .task-clock-end { font-size: 11px; }
+  .console .task-box .task-title { font-size: 13.5px; }
+  .console .task-facts { gap: 2px 7px; font-size: 11px; }
+  .console .task-tag, .console .task-people { font-size: 10.5px; }
+  .console .task-refs { gap: 3px 8px; }
+  .console .task-detail, .console .task-ref { font-size: 10.5px; }
+  .console .task-tool { min-height: 34px; padding: 5px 8px; font-size: 11.5px; }
+  .console .task-tools { margin-inline-start: auto; gap: 4px; }
+  .console .task-tools .task-tool--primary { margin-inline-end: 6px; }
+  .console .task-tool.task-tool--primary { padding-inline: 10px; }
+  .console .task-tail .task-tool.task-tool--primary { min-height: 34px; padding: 5px 11px; font-size: 11.5px; }
+  .console .calendar-layout > .month-card { padding: 15px 14px 14px; }
+  .console .calendar-layout .day-panel { padding: 15px 14px 14px; }
+  .console .task-box--day { --inset: 12px; padding-top: 12px; }
+  .console .task-box--day .task-tool.task-tool--primary { padding-inline: 9px; }
+  .console .task-box.task-box--focus { padding: 16px; border-radius: 14px; }
+  .console .focus-head { margin-bottom: 13px; }
+  .console .focus-body { grid-template-columns: 80px minmax(0, 1fr); gap: 11px; }
+  .console .focus-time { min-height: 79px; padding: 6px 4px; border-radius: 9px; }
+  .focus-date { font-size: 10px; letter-spacing: .015em; }
+  .console .focus-time strong { font-size: 22px; letter-spacing: .01em; }
+  .focus-end { font-size: 10px; }
+  .console .focus-title { font-size: 19px; }
+  .console .focus-facts { gap: 3px 8px; font-size: 11px; }
+  .console .focus-facts .task-tag { font-size: 11px; }
+  .console .focus-grade { gap: 5px; margin-top: 8px; padding: 4px 7px; font-size: 10.5px; }
+  .console .focus-note { font-size: 11px; }
+  .console .focus-actions { margin-top: 15px; }
+  .console .focus-cta.btn { padding: 7px 13px; font-size: 12px; }
+  .console .focus-more.btn { padding: 7px 8px; font-size: 11.5px; }
+}
+@media (max-width: 365px) {
+  .console .dashboard .task-box--stream { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 0 8px; padding: 8px 8px 8px 9px; }
+  .console .task-clock { --clock-gap: 7px; }
+  .console .task-box--stream .task-glyph { left: -8px; }
+  .console .task-clock-start { font-size: 12.5px; }
+  .console .focus-body { grid-template-columns: 75px minmax(0, 1fr); gap: 9px; }
+  .console .focus-title { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .console .task-box, .console .task-box .task-glyph, .console .task-tool, .console .focus-cta.btn { transition: none !important; }
+  .console .task-box:not(.task-box--overdue):hover, .console .task-box.task-box--focus:hover { transform: none; }
+}

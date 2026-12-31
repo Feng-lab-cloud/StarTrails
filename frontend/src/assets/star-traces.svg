@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100" fill="none">
+  <defs>
+    <linearGradient id="trace" x1="0" x2="1" y1="1" y2="0">
+      <stop stop-color="#94baff" stop-opacity="0"/>
+      <stop offset=".57" stop-color="#abcdff" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#b6caff" stop-opacity=".07"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#f3faff"/><stop offset=".18" stop-color="#ccddff" stop-opacity=".55"/><stop offset="1" stop-color="#739fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g stroke="url(#trace)">
+    <path d="M17 114 Q120 18 273 9" stroke-width=".8"/>
+    <path d="M24 103 Q140 71 250 -16" stroke-width=".65"/>
+    <path d="M22 102 Q115 12 275 5" stroke-dasharray=".8 4" stroke-width="1.8"/>
+  </g>
+  <circle cx="197" cy="19.5" r="15" fill="url(#light)"/>
+  <path d="M190 19.5Q197 19.3 197 11Q197.3 19.3 204 19.5Q197.3 20 197 28Q196.7 20 190 19.5" fill="#fff"/>
+  <g fill="#dceaff">
+    <circle cx="239" cy="49" r="1.3"/><circle cx="221" cy="31" r=".7"/><circle cx="169" cy="13" r=".8"/><circle cx="124" cy="53" r="1.1"/><circle cx="206" cy="70" r=".8"/><circle cx="85" cy="73" r=".85"/><circle cx="103" cy="23" r=".65"/><circle cx="170" cy="88" r="1.1"/>
+  </g>
+</svg>

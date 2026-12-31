@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "startrail": {
+      "command": "C:\\Users\\Bill\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "args": [
+        "C:\\Users\\Bill\\Desktop\\个人数据助手\\backend\\mcp_server.py",
+        "--db",
+        "C:\\Users\\Bill\\Desktop\\个人数据助手\\data\\startrail.db"
+      ],
+      "env": {
+        "STARTRAIL_MCP_TOKEN": "<YOUR_STARTRAIL_MCP_TOKEN>"
+      }
+    }
+  }
+}
